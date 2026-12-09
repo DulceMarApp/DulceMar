@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DulceMar</title>
+<meta name="description" content="DulceMar, pastelería: el arte del dulce hecho con amor. Pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playball&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f0fb;--cream:#fffdf1;--ink:#4a3570;--deep:#5d3f86;--mid:#6e4f96;--soft:#7a6896;--pink:#fde4ec;--line:#e4d7f1;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Playfair Display',Georgia,serif;overflow-x:hidden}
+a{color:var(--mid)}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.hero{position:relative;background:var(--cream);padding:24px 24px 80px;text-align:center}
+.menu-btn{position:absolute;top:20px;left:20px;width:52px;height:52px;border:0;border-radius:14px;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0}
+.menu-btn span{display:block;width:28px;height:3px;border-radius:2px;background:var(--mid)}
+.menu-btn:hover{background:#efe6f7}
+.logo{width:min(340px,72vw);margin:16px auto 0}
+.tagline{margin-top:14px;font-style:italic;font-weight:500;font-size:clamp(20px,2.6vw,26px);line-height:1.2;color:var(--mid)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:52px;display:block}
+:focus-visible{outline:3px solid #7e5fa8;outline-offset:2px}
+.strip{padding:36px 24px 0}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:960px;margin:0 auto;height:clamp(110px,13vw,170px)}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.msg{background:var(--cream);padding:128px 24px 28px;text-align:center}
+.msg-inner{max-width:720px;margin:0 auto;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.msg h2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.2;color:var(--deep)}
+.msg p{font-size:17px;line-height:1.6;color:#6a5a86}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--mid);color:var(--cream);font-size:16px;font-weight:600;text-decoration:none}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.dots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dots i{display:block;width:12px;height:12px;border-radius:50%;background:#d9cdea}
+.dots button[aria-current="true"] i{background:var(--mid)}
+.delicias{padding:32px 24px 48px}
+.wrap{max-width:1120px;margin:0 auto}
+.section-title{text-align:center;font-family:'Playball',cursive;font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1.1;color:var(--deep)}
+.section-sub{margin:8px 0 24px;text-align:center;font-size:15px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:24px}
+.card{background:var(--cream);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(74,53,112,.08)}
+.card h3{font-weight:600;font-size:18px;line-height:1.15;color:var(--deep)}
+.social{background:var(--ink);color:var(--cream);padding:64px 24px}
+.social-grid{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px}
+.social-col{flex:1 1 420px}
+.social h2{font-family:'Playball',cursive;font-weight:400;font-size:38px;line-height:1.1;margin-bottom:8px}
+.social .lead{margin-bottom:28px;font-size:16px;color:#d9cdea}
+.links{display:flex;flex-wrap:wrap;gap:16px}
+.link{flex:1 1 220px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(255,253,241,.1);border:1px solid rgba(255,253,241,.22);color:var(--cream);text-decoration:none}
+.link .ico{width:48px;height:48px;border-radius:14px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex:none}
+.link b{display:block;font-size:17px;font-weight:600}
+.link small{font-size:15px;color:#d9cdea}
+.contact{flex:1 1 320px;background:var(--cream);color:var(--ink);border-radius:24px;padding:28px}
+.contact h2{color:var(--deep);font-size:34px;margin-bottom:18px}
+.wa-row{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:-4px -6px 0;border-radius:16px;background:#efe6f7;color:var(--ink);text-decoration:none}
+.wa-row .ico{width:40px;height:40px;flex:none;display:flex}
+.wa-row .txt{display:flex;flex-direction:column;flex:1}
+.wa-row small{font-size:13px;color:var(--soft)}
+.wa-row strong{font-size:16px;font-weight:600;white-space:nowrap}
+.zone{display:flex;flex-direction:column;margin-top:16px;padding:0 14px}
+.zone small{font-size:13px;color:var(--soft)}
+.zone strong{font-size:16px;font-weight:600}
+footer{background:#3d2b5e;color:#d9cdea;text-align:center;padding:20px 24px;font-style:italic;font-size:16px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(37,211,102,.35)}
+.veil{position:fixed;inset:0;z-index:60;background:rgba(74,53,112,.42);display:flex;animation:fade .25s ease}
+.drawer{width:360px;max-width:88%;height:100%;overflow-y:auto;background:var(--cream);border-radius:0 28px 28px 0;box-shadow:12px 0 40px rgba(74,53,112,.25);padding:24px 28px 32px;display:flex;flex-direction:column;animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+.drawer-top{display:flex;justify-content:flex-end}
+.close-btn{width:44px;height:44px;border:0;border-radius:50%;background:var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.drawer-logo{text-align:center;padding:4px 0 20px;border-bottom:1px solid var(--line)}
+.drawer-logo img{width:150px;margin:0 auto}
+.drawer h2{margin:24px 0 6px;font-weight:600;font-size:34px;line-height:1.1;color:var(--deep)}
+.drawer .sub{margin-bottom:24px;font-size:15px;color:var(--soft)}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 16px;border:2px dashed var(--line);border-radius:20px;text-align:center}
+.empty p{font-size:15px;line-height:1.5;color:var(--soft)}
+.drawer .tag{margin-top:24px;text-align:center;font-style:italic;font-size:16px;color:var(--mid)}
+.veil-close{flex:1;border:0;background:transparent;cursor:pointer}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:600px){.photos{gap:8px}.msg{padding-top:96px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button class="menu-btn" id="openMenu" aria-label="Abrir catálogos" aria-controls="menu"><span></span><span></span><span></span></button>
+  <img class="logo" src="img/logo.png" alt="DulceMar">
+  <p class="tagline">el arte del dulce hecho con amor</p>
+  <svg class="wave" aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 S 1300 55, 1440 28 L1440 60 L0 60 Z" fill="#f6f0fb"></path></svg>
+</header>
+
+<main>
+  <section class="strip" aria-label="Información de pedidos">
+    <div class="photos">
+      <img src="img/torta-chocolate.jpg" alt="Torta de chocolate" loading="lazy">
+      <img src="img/pan-brioche.jpg" alt="Panes brioche dorados" loading="lazy">
+      <img src="img/tarta-naranja.jpg" alt="Tarta de naranja con merengue" loading="lazy">
+      <img src="img/mini-tartas.jpg" alt="Bandeja de mini tartas y bocados" loading="lazy">
+    </div>
+
+    <div class="msg">
+      <div class="msg-inner">
+        <div id="slide0">
+          <h2><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6e4f96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"></path></svg>Hacé tu pedido con anticipación</h2>
+          <p style="margin-top:12px"><a class="btn" href="https://wa.me/5493415761389?text=%C2%A1Hola%20DulceMar!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%B0">Hacé tu pedido por WhatsApp</a></p>
+          <p style="margin-top:12px">Comunicate con nosotros por WhatsApp para hacer tu pedido y coordinar envíos o retiros.<br>Pedidos por encargo con dos días de anticipación en lo posible.</p>
+        </div>
+        <div id="slide1" hidden>
+          <h2><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6e4f96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg>Métodos de pago</h2>
+          <p style="margin-top:12px">Aceptamos Mercado Pago, transferencia o efectivo.</p>
+        </div>
+      </div>
+      <div class="dots" id="dots">
+        <button aria-label="Ver mensaje 1" aria-current="true" data-i="0"><i></i></button>
+        <button aria-label="Ver mensaje 2" aria-current="false" data-i="1"><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="delicias" aria-labelledby="delicias">
+    <div class="wrap">
+      <h2 id="delicias" class="section-title">Algunas de nuestras delicias</h2>
+      <p class="section-sub">Hechas a mano, una por una</p>
+      <div class="cards">
+        <article class="card"><h3>Nombre de la delicia</h3></article>
+        <article class="card"><h3>Nombre de la delicia</h3></article>
+        <article class="card"><h3>Nombre de la delicia</h3></article>
+        <article class="card"><h3>Nombre de la delicia</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="social" aria-label="Redes y contacto">
+    <div class="social-grid">
+      <div class="social-col">
+        <h2>Seguinos en redes</h2>
+        <p class="lead">Mirá nuestras novedades y lo que sale del horno</p>
+        <div class="links">
+          <a class="link" href="https://www.instagram.com/dulcemar.pasteleria._/">
+            <span class="ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".25" stop-color="#fa7e1e"/><stop offset=".5" stop-color="#d62976"/><stop offset=".75" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.3" stroke="url(#igg)" stroke-width="2.2"></circle><circle cx="17.6" cy="6.4" r="1.4" fill="url(#igg)"></circle></svg></span>
+            <span><b>Instagram</b><small>@dulcemar.pasteleria._</small></span>
+          </a>
+          <a class="link" href="https://www.tiktok.com/@dulcemar.pasteleria._">
+            <span class="ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path transform="translate(1.1 1.1)" fill="#FE2C55" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path transform="translate(-1.1 -1.1)" fill="#25F4EE" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/><path fill="#000000" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></span>
+            <span><b>TikTok</b><small>@dulcemar.pasteleria._</small></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact">
+        <h2>Contacto</h2>
+        <a class="wa-row" href="https://wa.me/5493415761389?text=%C2%A1Hola%20DulceMar!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%B0">
+          <span class="ico"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25d366"></circle><path fill="#ffffff" d="M12 4.2a7.8 7.8 0 0 0-6.7 11.7L4.3 19.7l3.9-1a7.8 7.8 0 1 0 3.8-14.5zm0 14.2a6.4 6.4 0 0 1-3.3-.9l-.2-.1-2.3.6.6-2.2-.2-.3A6.4 6.4 0 1 1 12 18.4zm3.5-4.8c-.2-.1-1.1-.5-1.3-.6-.2-.1-.3-.1-.5.1l-.6.8c-.1.2-.2.2-.4.1-.2-.1-.8-.3-1.5-.9-.6-.5-1-1.1-1.1-1.3-.1-.2 0-.3.1-.4l.3-.3.2-.3.1-.3c0-.1 0-.2 0-.4l-.6-1.4c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3c-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.4 3.9 3.4 2.3.9 2.3.6 2.7.6.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"></path></svg></span>
+          <span class="txt"><small>WhatsApp · tocá para hacer tu pedido</small><strong>+54 9 341 576-1389</strong></span>
+        </a>
+        <div class="zone"><small>Zona</small><strong>Zona sur, Rosario, Santa Fe</strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>DulceMar · el arte del dulce hecho con amor</footer>
+
+<a class="wa-float" href="https://wa.me/5493415761389?text=%C2%A1Hola%20DulceMar!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%B0" aria-label="Chatear con DulceMar por WhatsApp"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<div class="veil" id="menu" role="dialog" aria-modal="true" aria-label="Catálogos" hidden>
+  <nav class="drawer">
+    <div class="drawer-top"><button class="close-btn" id="closeMenu" aria-label="Cerrar"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#6e4f96" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"></path></svg></button></div>
+    <div class="drawer-logo"><img src="img/logo.png" alt=""></div>
+    <h2>Catálogos</h2>
+    <p class="sub">Elegí qué querés ver</p>
+    <div class="empty">
+      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#b39bd3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-3 0-4-4-1-6 0-5 5-7 8-5 2-5 9-5 11 0 4-1 8 2 7 6 3 2 2 5-1 5"></path><path d="M10 22h28l-4 16H14z"></path><path d="M19 26v8M24 26v8M29 26v8"></path></svg>
+      <p>Muy pronto vas a encontrar acá nuestros catálogos.</p>
+    </div>
+    <p class="tag">el arte del dulce hecho con amor</p>
+  </nav>
+  <button class="veil-close" id="veilClose" aria-label="Cerrar menú"></button>
+</div>
+
+<script>
+(function () {
+  // Rotating payment / order messages
+  var slides = [document.getElementById('slide0'), document.getElementById('slide1')];
+  var dots = document.querySelectorAll('#dots button');
+  var current = 0, timer;
+  function show(i) {
+    current = i;
+    slides.forEach(function (el, k) { el.hidden = k !== i; });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  function start() { clearInterval(timer); timer = setInterval(function () { show((current + 1) % slides.length); }, 5000); }
+  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i); start(); }); });
+  start();
+
+  // Catálogos drawer
+  var menu = document.getElementById('menu');
+  var openBtn = document.getElementById('openMenu');
+  function openMenu() { menu.hidden = false; document.getElementById('closeMenu').focus(); }
+  function closeMenu() { menu.hidden = true; openBtn.focus(); }
+  openBtn.addEventListener('click', openMenu);
+  document.getElementById('closeMenu').addEventListener('click', closeMenu);
+  document.getElementById('veilClose').addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+})();
+</script>
+</body>
+</html>
